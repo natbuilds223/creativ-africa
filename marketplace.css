@@ -166,6 +166,7 @@ footer {
     .market-header {
         flex-direction: column;
         gap: 20px;
+        background: #18191C;
     }
 
     .market-header nav {
