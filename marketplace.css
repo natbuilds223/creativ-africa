@@ -35,7 +35,7 @@ body {
 }
 
 .market-header nav a {
-    color: #cccccc;
+    color: #F5F0F0;
     text-decoration: none;
     font-size: 14px;
 }
@@ -58,6 +58,7 @@ body {
 .market-hero h2 {
     font-size: 52px;
     margin-bottom: 20px;
+    color: #F5F0F0
 }
 
 .market-hero > p:not(.eyebrow) {
@@ -110,12 +111,13 @@ body {
 
 .market-categories {
     padding: 80px 8%;
+    background: #202126;
 }
 
 .market-categories h2 {
     font-size: 30px;
     margin-bottom: 40px;
-    color: #F5F0F0
+    color: #FFFFFF
 }
 
 .category-grid {
@@ -139,7 +141,7 @@ body {
 }
 
 .category-card h3 {
-    color: #a65b6a;
+    color: #C77C8B;
     margin-bottom: 15px;
 }
 
