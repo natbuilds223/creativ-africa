@@ -1,9 +1,1 @@
-// CREATIV AFRICA - FIRST INTERACTION
-
-const exploreButton = document.querySelector("button");
-
-exploreButton.addEventListener("click", function() {
-    document.querySelector(".marketplace").scrollIntoView({
-        behavior: "smooth"
-    });
-});
+// Homepage navigation is handled by the marketplace.html link.
