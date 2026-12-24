@@ -7,8 +7,8 @@
 body {
     body {
     font-family: Arial, sans-serif;
-    background: #f8f1ed;
-    color: #35151f;
+    background: #18191C;
+    color: #F5F0F0;
 }
 }
 
@@ -19,11 +19,12 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 25px 8%;
+    background: #18191C   
     border-bottom: 1px solid #e8d5d5;
 }
 
 .market-header h1 {
-    color: #70283d;
+    color: #C77C8B;
     font-size: 24px;
     letter-spacing: 2px;
 }
@@ -44,7 +45,7 @@ body {
 .market-hero {
     padding: 100px 8%;
     text-align: center;
-    background: linear-gradient(135deg, #f1dfdc, #f8f1ed);
+    background: linear-gradient(135deg, #242529, #18191C);
 }
 
 .eyebrow {
@@ -79,20 +80,30 @@ body {
 .search-box input {
     flex: 1;
     padding: 17px;
-    border: 1px solid #444;
+    border: 1px solid #44454c;
     border-radius: 6px;
-    background: #202020;
-    color: white;
+    background: #242529;
+    color: #F5F0F0;
     font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #AAA4A7;
 }
 
 .search-box button {
     padding: 17px 30px;
-    background: #a65b6a;
+    background: #A65B6A;
+    color: #ffffff
     border: none;
     border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #C77C8B
 }
 
 /* CATEGORIES */
@@ -104,6 +115,7 @@ body {
 .market-categories h2 {
     font-size: 30px;
     margin-bottom: 40px;
+    color: #F5F0F0
 }
 
 .category-grid {
@@ -113,16 +125,17 @@ body {
 }
 
 .category-card {
-    background: #fffaf7;
-    border: 1px solid #ead5d5;
+    background: #242529;
+    border: 1px solid #38393f;
     border-radius: 10px;
     padding: 35px 25px;
     transition: 0.3s;
 }
 
 .category-card:hover {
-    border-color: #a65b6a;
+    border-color: #C77C8B;
     transform: translateY(-5px);
+    background: #2B2C32
 }
 
 .category-card h3 {
@@ -131,7 +144,7 @@ body {
 }
 
 .category-card p {
-    color: #806b70;
+    color: #AAA4A7;
     line-height: 1.7;
 }
 
@@ -140,6 +153,7 @@ body {
 footer {
     padding: 30px;
     text-align: center;
+    background: #18191C
     border-top: 1px solid #e8d5d5;
     color: #806b70;
 }
@@ -160,6 +174,7 @@ footer {
 
     .market-hero h2 {
         font-size: 36px;
+        color: #F5F0F0
     }
 
     .search-box {
