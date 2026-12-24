@@ -3,5 +3,7 @@
 const exploreButton = document.querySelector("button");
 
 exploreButton.addEventListener("click", function() {
-    alert("Welcome to Creativ Africa! Our marketplace is coming soon.");
+    document.querySelector(".marketplace").scrollIntoView({
+        behavior: "smooth"
+    });
 });
