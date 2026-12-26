@@ -410,53 +410,107 @@ body,
 }
 
 /* =========================================
-   THEME: ELECTRIC GOLD & TERRACOTTA CORAL
+   CREATIV AFRICA: COMPLETE SUNRISE & SHIMMER THEME
 ========================================= */
 
-/* 1. Brand Logo, Eyebrow & Active Links in Warm Gold */
+/* 1. Pitch-Black Background & Subtle Border */
+body,
+.market-header,
+.market-categories {
+    background-color: #050507 !important;
+}
+
+.market-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 2. Warm Sunrise Spotlight Behind Hero */
+.market-hero {
+    background-color: #050507 !important;
+    background-image: 
+        radial-gradient(ellipse 60% 45% at 50% 15%, rgba(255, 140, 50, 0.16), transparent 70%),
+        radial-gradient(circle at 50% 35%, rgba(245, 166, 35, 0.10), transparent 60%) !important;
+}
+
+/* 3. Brand Logo, Eyebrow & Links in Sunrise Gold */
 .market-header h1,
 .eyebrow,
 .market-header nav a:hover,
 .market-header nav a.active {
-    color: #00B8D9 !important;
+    color: #F5A623 !important;
 }
 
-/* 2. Glowing Sunset Gradient on "Create." */
-.market-hero h2 span {
-    background: linear-gradient(90deg, #00E599, #00B8D9, #FFF3E0, #00E599) !important;
+/* 4. Shimmering Gradient Animation Keyframes */
+@keyframes sunriseShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* 5. Hero Headline Shimmer ("Discover." & "Own." in Soft Rose-Gold + "Create." in Sunrise Gold) */
+.market-hero h2 {
+    background: linear-gradient(90deg, #FFFFFF, #F7C6C7, #FDE68A, #FFFFFF) !important;
     background-size: 200% auto !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
+    animation: sunriseShimmer 6s linear infinite !important;
 }
 
-/* 3. High-Energy Search Button */
+.market-hero h2 span {
+    background: linear-gradient(90deg, #FF7B29, #F5A623, #FFE082, #FF7B29) !important;
+    background-size: 200% auto !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: sunriseShimmer 4.5s linear infinite !important;
+}
+
+/* 6. Shimmering Gradient on All Category Titles & Floating Badges */
+.category-card h3,
+.floating-card .badge {
+    background: linear-gradient(90deg, #F5A623, #F7C6C7, #FF7B29, #FFE082, #F5A623) !important;
+    background-size: 200% auto !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: sunriseShimmer 5s linear infinite !important;
+    display: inline-block;
+}
+
+/* 7. Glowing Sunrise Search Button */
 .search-box button {
-    background: linear-gradient(135deg, #00E599, #00B8D9) !important;
+    background: linear-gradient(135deg, #FF7B29, #F5A623) !important;
     color: #050507 !important;
     font-weight: 800 !important;
     border: none !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 22px rgba(245, 166, 35, 0.35) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .search-box button:hover {
     transform: scale(1.03);
-    box-shadow: 0 0 20px rgba(255, 90, 54, 0.5) !important;
+    box-shadow: 0 0 30px rgba(255, 123, 41, 0.55) !important;
 }
 
-/* 4. Subtle Warm Spotlight Behind Hero */
-.market-hero {
-    background-image: 
-        radial-gradient(ellipse 60% 45% at 50% 15%, rgba(255, 90, 54, 0.14), transparent 70%),
-        radial-gradient(circle at 50% 35%, rgba(245, 166, 35, 0.08), transparent 60%) !important;
+/* 8. Crisp Dark Cards & Interactive Hover Glow */
+.category-card,
+.floating-card,
+.search-box input {
+    background-color: #111115 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-/* 5. Glowing Gold & Coral Card Borders on Hover */
-.category-card:hover,
-.floating-card {
+.category-card {
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.floating-card,
+.category-card:hover {
     border-color: rgba(245, 166, 35, 0.45) !important;
-    box-shadow: 0 12px 30px rgba(255, 90, 54, 0.15) !important;
+    box-shadow: 0 12px 30px rgba(255, 123, 41, 0.15) !important;
 }
 
-.category-card h3 {
-    color: #00B8D9 !important;
+.category-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
 }
+
+/* 9. Keep Floating Cards Safely Positioned */
+.card-left { left: 30px !important; }
+.card-right { right: 30px !important; }
