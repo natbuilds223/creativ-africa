@@ -3,104 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creators | Creativ Africa</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .creators-hero {
-            text-align: center;
-            padding: 100px 20px 65px;
-        }
-    .creators-hero h2 {
-        font-size: clamp(2.5rem, 6vw, 4.5rem);
-        margin-bottom: 18px;
+<title>Creators | Creativ Africa</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    /* ==============================
+       CREATORS PAGE GENERAL STYLING
+    ============================== */
+    .creators-hero {
+        position: relative;
+        isolation: isolate;
+        text-align: center;
+        padding: 115px 20px 85px;
+        overflow: hidden;
+    }
+    /* Sunrise glow behind headline */
+    .creators-hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(850px, 100%);
+        height: 380px;
+        background: radial-gradient(
+            ellipse,
+            rgba(212, 175, 55, 0.20) 0%,
+            rgba(196, 120, 110, 0.11) 38%,
+            rgba(212, 175, 55, 0.04) 58%,
+            transparent 76%
+        );
+        filter: blur(45px);
+        pointer-events: none;
+    }
+    .creators-sunrise {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(2.5rem, 6vw, 4.8rem);
+        line-height: 1.15;
+        margin-bottom: 25px;
+    }
+    .creators-sunrise .shimmer-line {
+        display: block;
     }
     .creators-hero p {
+        max-width: 720px;
+        margin: 0 auto 32px;
+        line-height: 1.8;
+        font-size: 1.05rem;
+        opacity: 0.85;
+    }
+    /* ==============================
+       SECTION LAYOUT
+    ============================== */
+    .creator-section {
+        padding: 55px 7%;
+    }
+    .creator-section h2 {
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
+        margin-bottom: 32px;
+    }
+    /* ==============================
+       CATEGORY CARDS
+    ============================== */
+    .creator-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+    }
+    .category-card {
+        padding: 30px 25px;
+        border: 1px solid rgba(212, 175, 55, 0.22);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.025);
+        transition: 0.3s ease;
+    }
+    .category-card:hover {
+        transform: translateY(-6px);
+        border-color: #d4af37;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.10);
+    }
+    .category-icon {
+        font-size: 2.3rem;
+        margin-bottom: 15px;
+    }
+    .category-card h3 {
+        margin-bottom: 12px;
+    }
+    .category-card p {
+        line-height: 1.7;
+        opacity: 0.75;
+    }
+    /* ==============================
+       FEATURED CREATOR CARDS
+    ============================== */
+    .creator-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 25px;
+    }
+    .creator-card {
+        padding: 20px;
+        border: 1px solid rgba(212, 175, 55, 0.22);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.025);
+        transition: 0.3s ease;
+    }
+    .creator-card:hover {
+        transform: translateY(-6px);
+        border-color: #d4af37;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.10);
+    }
+    .creator-placeholder {
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #292319, #151515);
+        color: #d4af37;
+        font-size: 3rem;
+    }
+    .creator-card h3 {
+        margin-bottom: 10px;
+    }
+    .creator-card p {
+        line-height: 1.7;
+        opacity: 0.75;
+    }
+    .creator-tag {
+        display: inline-block;
+        margin-top: 17px;
+        color: #d4af37;
+        font-size: 0.78rem;
+        letter-spacing: 1.3px;
+    }
+    /* ==============================
+       JOIN CREATIV AFRICA SECTION
+    ============================== */
+    .join-section {
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        margin: 65px 7%;
+        padding: 75px 25px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 18px;
+        background: linear-gradient(
+            135deg,
+            rgba(212, 175, 55, 0.07),
+            rgba(196, 120, 110, 0.035)
+        );
+    }
+    .join-section h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        margin-bottom: 18px;
+    }
+    .join-section p {
         max-width: 650px;
         margin: 0 auto 30px;
         line-height: 1.8;
         opacity: 0.8;
     }
-    .creator-categories,
-    .creator-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 22px;
-    }
-    .creator-section {
-        padding: 45px 7%;
-    }
-    .creator-section h2 {
-        margin-bottom: 28px;
-    }
-    .category-card,
-    .creator-card {
-        padding: 28px;
-        border: 1px solid rgba(212, 175, 55, 0.25);
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.025);
-        transition: 0.3s ease;
-    }
-    .category-card:hover,
-    .creator-card:hover {
-        transform: translateY(-5px);
-        border-color: #d4af37;
-        box-shadow: 0 8px 30px rgba(212, 175, 55, 0.08);
-    }
-    .category-card h3,
-    .creator-card h3 {
-        margin: 12px 0;
-    }
-    .category-icon {
-        font-size: 2rem;
-    }
-    .creator-placeholder {
-        height: 150px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #242018, #151515);
-        color: #d4af37;
-        font-size: 2rem;
-        margin-bottom: 20px;
-    }
-    .creator-card p,
-    .category-card p {
-        line-height: 1.6;
-        opacity: 0.75;
-    }
-    .creator-tag {
-        display: inline-block;
-        margin-top: 15px;
-        color: #d4af37;
-        font-size: 0.8rem;
-        letter-spacing: 1px;
-    }
-    .join-section {
-        text-align: center;
-        margin: 50px 7%;
-        padding: 60px 25px;
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        border-radius: 16px;
-        background: rgba(212, 175, 55, 0.04);
-    }
-    .join-section p {
-        max-width: 600px;
-        margin: 15px auto 25px;
-        line-height: 1.7;
-        opacity: 0.8;
-    }
+    /* ==============================
+       RESPONSIVE DESIGN
+    ============================== */
     @media (max-width: 600px) {
         .creators-hero {
-            padding-top: 65px;
+            padding: 80px 20px 60px;
+        }
+        .creators-sunrise {
+            font-size: 2.5rem;
         }
         .creator-section {
-            padding: 35px 6%;
+            padding: 40px 6%;
+        }
+        .join-section {
+            margin: 40px 6%;
+            padding: 50px 20px;
         }
     }
 </style>
 </head>
 <body>
+<!-- HEADER -->
 <header class="site-header">
     <h1>CREATIV AFRICA</h1>
     <nav>
@@ -111,78 +198,114 @@
     </nav>
 </header>
 <main>
-<section class="creators-hero">
-    <h2>Meet the Minds <span class="shimmer-line">Behind the Creativity.</span></h2>
-    <p>
-        Discover the independent African artists, designers, producers,
-        photographers, and digital creators shaping the creative future.
-    </p>
-    <a href="#featured-creators" class="btn-primary">Discover Creators</a>
-</section>
-<section class="creator-section">
-    <h2>Explore Creative Fields</h2>
-    <div class="creator-categories">
-        <div class="category-card">
-            <div class="category-icon">🎵</div>
-            <h3>Music & Audio</h3>
-            <p>Discover producers, sound designers, composers, and audio creators.</p>
+    <!-- HERO SECTION -->
+    <section class="creators-hero">
+        <h2 class="creators-sunrise">
+            <span class="shimmer-line">Meet the Minds</span>
+            <span class="shimmer-line">Behind the Creativity.</span>
+        </h2>
+        <p>
+            Discover the independent African artists, designers,
+            producers, photographers, and digital creators shaping
+            the creative future.
+        </p>
+        <a href="#featured-creators" class="btn-primary">
+            Discover Creators
+        </a>
+    </section>
+    <!-- CREATIVE CATEGORIES -->
+    <section class="creator-section">
+        <h2>Explore Creative Fields</h2>
+        <div class="creator-categories">
+            <div class="category-card">
+                <div class="category-icon">🎵</div>
+                <h3>Music & Audio</h3>
+                <p>
+                    Discover music producers, sound designers,
+                    composers, and audio creators.
+                </p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3>Graphic Design</h3>
+                <p>
+                    Explore visual identities, illustrations,
+                    posters, and digital artwork.
+                </p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🧊</div>
+                <h3>3D & Digital Art</h3>
+                <p>
+                    Find 3D artists, digital sculptors,
+                    and creators of virtual assets.
+                </p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">📸</div>
+                <h3>Photography</h3>
+                <p>
+                    Explore original photography,
+                    visual storytelling, and creative imagery.
+                </p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">💻</div>
+                <h3>Digital Resources</h3>
+                <p>
+                    Discover templates, presets, fonts,
+                    UI kits, and creative tools.
+                </p>
+            </div>
         </div>
-        <div class="category-card">
-            <div class="category-icon">🎨</div>
-            <h3>Graphic Design</h3>
-            <p>Explore visual identities, illustrations, posters, and digital artwork.</p>
+    </section>
+    <!-- FEATURED CREATORS -->
+    <section class="creator-section" id="featured-creators">
+        <h2>Featured Creators</h2>
+        <div class="creator-grid">
+            <div class="creator-card">
+                <div class="creator-placeholder">✦</div>
+                <h3>Saint SaNatii</h3>
+                <p>
+                    Independent music artist creating
+                    melodic rap and Afro-inspired sounds.
+                </p>
+                <span class="creator-tag">MUSIC ARTIST</span>
+            </div>
+            <div class="creator-card">
+                <div class="creator-placeholder">✦</div>
+                <h3>Creator Spotlight</h3>
+                <p>
+                    A space for an African graphic designer
+                    to showcase original work.
+                </p>
+                <span class="creator-tag">GRAPHIC DESIGN</span>
+            </div>
+            <div class="creator-card">
+                <div class="creator-placeholder">✦</div>
+                <h3>Creator Spotlight</h3>
+                <p>
+                    A space for an African 3D artist
+                    to showcase digital creations.
+                </p>
+                <span class="creator-tag">3D ARTIST</span>
+            </div>
         </div>
-        <div class="category-card">
-            <div class="category-icon">🧊</div>
-            <h3>3D & Digital Art</h3>
-            <p>Find 3D artists, digital sculptors, and creators of virtual assets.</p>
-        </div>
-        <div class="category-card">
-            <div class="category-icon">📸</div>
-            <h3>Photography</h3>
-            <p>Explore original photography, visual storytelling, and creative imagery.</p>
-        </div>
-        <div class="category-card">
-            <div class="category-icon">💻</div>
-            <h3>Digital Resources</h3>
-            <p>Discover templates, presets, fonts, UI kits, and creative tools.</p>
-        </div>
-    </div>
-</section>
-<section class="creator-section" id="featured-creators">
-    <h2>Featured Creators</h2>
-    <div class="creator-grid">
-        <div class="creator-card">
-            <div class="creator-placeholder">✦</div>
-            <h3>Saint SaNatii</h3>
-            <p>Independent music artist creating melodic rap and Afro-inspired sounds.</p>
-            <span class="creator-tag">MUSIC ARTIST</span>
-        </div>
-        <div class="creator-card">
-            <div class="creator-placeholder">✦</div>
-            <h3>Creator Spotlight</h3>
-            <p>A space for an African graphic designer to showcase original work.</p>
-            <span class="creator-tag">GRAPHIC DESIGN</span>
-        </div>
-        <div class="creator-card">
-            <div class="creator-placeholder">✦</div>
-            <h3>Creator Spotlight</h3>
-            <p>A space for an African 3D artist to showcase digital creations.</p>
-            <span class="creator-tag">3D ARTIST</span>
-        </div>
-    </div>
-</section>
-<section class="join-section">
-    <h2>Your Creativity Deserves an Audience.</h2>
-    <p>
-        Are you an African creative with something original to share?
-        Creativ Africa is building a space where your work can be discovered.
-    </p>
-    <a href="mailto:creators@creativafrica.com" class="btn-primary">
-        Join Creativ Africa
-    </a>
-</section>
+    </section>
+    <!-- CREATOR RECRUITMENT -->
+    <section class="join-section">
+        <h2>Your Creativity Deserves an Audience.</h2>
+        <p>
+            Are you an African creative with something original to share?
+            Creativ Africa is building a space where your work can
+            be discovered, appreciated, and connected with opportunities.
+        </p>
+        <a href="mailto:creators@creativafrica.com" class="btn-primary">
+            Join Creativ Africa
+        </a>
+    </section>
 </main>
+<!-- FOOTER -->
 <footer class="site-footer">
     <p>&copy; 2026 Creativ Africa. All rights reserved.</p>
 </footer>
