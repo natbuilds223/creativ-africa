@@ -418,12 +418,12 @@ body,
 .eyebrow,
 .market-header nav a:hover,
 .market-header nav a.active {
-    color: #F5A623 !important;
+    color: #00B8D9 !important;
 }
 
 /* 2. Glowing Sunset Gradient on "Create." */
 .market-hero h2 span {
-    background: linear-gradient(90deg, #FF5A36, #F5A623, #FFF3E0, #FF5A36) !important;
+    background: linear-gradient(90deg, #00E599, #00B8D9, #FFF3E0, #00E599) !important;
     background-size: 200% auto !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
@@ -431,7 +431,7 @@ body,
 
 /* 3. High-Energy Search Button */
 .search-box button {
-    background: linear-gradient(135deg, #FF5A36, #F5A623) !important;
+    background: linear-gradient(135deg, #00E599, #00B8D9) !important;
     color: #050507 !important;
     font-weight: 800 !important;
     border: none !important;
@@ -458,5 +458,5 @@ body,
 }
 
 .category-card h3 {
-    color: #F5A623 !important;
+    color: #00B8D9 !important;
 }
