@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050507">
+<title>Sign In | Creativ Africa</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    .signin-container {
+        max-width: 480px;
+        margin: 100px auto;
+        padding: 0 20px;
+    }
+    .signin-card {
+        background: #111115;
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 16px;
+        padding: 35px;
+    }
+    .signin-card h2 {
+        font-family: 'Syne', sans-serif;
+        color: #F5A623;
+        font-size: 34px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .signin-card > p {
+        text-align: center;
+        color: #A1A1AA;
+        margin-bottom: 32px;
+        font-size: 14px;
+    }
+    .form-group {
+        margin-bottom: 23px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 14px;
+        background: #050507;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 9px;
+        color: #F5F0F0;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+    }
+    .form-group input:focus {
+        border-color: #F5A623;
+    }
+    .signin-button {
+        width: 100%;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
+    .signup-prompt {
+        text-align: center;
+        margin-top: 25px;
+        color: #A1A1AA;
+        font-size: 14px;
+    }
+    .signup-prompt a {
+        color: #F5A623;
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .signup-prompt a:hover {
+        text-decoration: underline;
+    }
+    .signin-message {
+        display: none;
+        margin-top: 18px;
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(245,166,35,.1);
+        color: #F5A623;
+        text-align: center;
+        font-size: 13px;
+    }
+    @media(max-width:600px) {
+        .signin-card {
+            padding: 25px;
+        }
+        .site-header {
+            flex-direction: column;
+            gap: 15px;
+        }
+        .site-header nav {
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+<header class="site-header">
+<h1>CREATIV AFRICA</h1>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="creators.html">Creators</a>
+    <a href="about.html">About</a>
+    <a href="join.html">Join</a>
+</nav>
+</header>
+<main class="signin-container">
+<form class="signin-card" id="signinForm">
+    <h2>Welcome Back.</h2>
+    <p>Sign in and continue creating.</p>
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required>
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required>
+    </div>
+    <button type="submit" class="btn-primary signin-button">
+        Sign In
+    </button>
+    <div class="signin-message" id="signinMessage" role="status" aria-live="polite"></div>
+    <div class="signup-prompt">
+        New to Creativ Africa?
+        <a href="join.html">Create an Account</a>
+    </div>
+</form>
+</main>
+<footer class="site-footer">
+    © 2026 Creativ Africa. Africa Creates. The World Discovers.
+</footer>
+<script>
+    const signinForm = document.getElementById("signinForm");
+    const signinMessage = document.getElementById("signinMessage");
+    signinForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        signinMessage.textContent =
+            "Sign-in will be available once the secure account system is connected.";
+        signinMessage.style.display = "block";
+    });
+</script>
+</body>
+</html>

@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join Creativ Africa</title>
+    <meta name="theme-color" content="#050507">
+<title>Join Creativ Africa</title>
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
     .join-container {
         max-width: 850px;
-        margin: 70px auto;
+        margin: 65px auto;
         padding: 0 20px;
     }
     .join-heading {
@@ -28,12 +29,12 @@
     }
     .join-form {
         background: #111115;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,.1);
         border-radius: 16px;
         padding: 35px;
     }
     .form-section {
-        margin-bottom: 32px;
+        margin-bottom: 35px;
     }
     .form-section h3 {
         font-family: 'Syne', sans-serif;
@@ -42,21 +43,20 @@
         margin-bottom: 20px;
     }
     .form-group {
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
-    .form-group label {
+    .form-group > label {
         display: block;
         margin-bottom: 8px;
         font-size: 14px;
         font-weight: 600;
     }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
+    .form-group input:not([type="checkbox"]),
+    .form-group textarea {
         width: 100%;
         padding: 14px;
         background: #050507;
-        border: 1px solid rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,.14);
         border-radius: 9px;
         color: #F5F0F0;
         font-family: inherit;
@@ -64,12 +64,11 @@
         outline: none;
     }
     .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
+    .form-group textarea:focus {
         border-color: #F5A623;
     }
     .form-group textarea {
-        min-height: 110px;
+        min-height: 115px;
         resize: vertical;
     }
     .form-group small {
@@ -78,17 +77,69 @@
         margin-top: 7px;
         font-size: 12px;
     }
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-top: 15px;
+    }
+    .category-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px;
+        background: #050507;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 9px;
+        color: #D4D4D8;
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color .2s ease;
+    }
+    .category-option:hover {
+        border-color: #F5A623;
+    }
+    .category-option input {
+        width: 17px;
+        height: 17px;
+        accent-color: #F5A623;
+        cursor: pointer;
+    }
     .join-submit {
         width: 100%;
         border: none;
         cursor: pointer;
         font-family: inherit;
     }
+    .signin-prompt {
+        text-align: center;
+        margin-top: 24px;
+        color: #A1A1AA;
+        font-size: 14px;
+    }
+    .signin-prompt a {
+        color: #F5A623;
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .signin-prompt a:hover {
+        text-decoration: underline;
+    }
     .join-note {
         text-align: center;
         color: #71717A;
         font-size: 12px;
         margin-top: 18px;
+    }
+    .form-message {
+        display: none;
+        margin-top: 18px;
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(245,166,35,.1);
+        color: #F5A623;
+        font-size: 13px;
+        text-align: center;
     }
     @media(max-width: 600px) {
         .join-form {
@@ -99,7 +150,7 @@
             gap: 15px;
         }
         .site-header nav {
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -114,6 +165,7 @@
     <a href="marketplace.html">Marketplace</a>
     <a href="creators.html">Creators</a>
     <a href="about.html">About</a>
+    <a href="signin.html">Sign In</a>
 </nav>
 </header>
 <main class="join-container">
@@ -121,67 +173,155 @@
     <h2>Join the Creative Movement.</h2>
     <p>Create your space. Showcase your talent. Let the world discover your work.</p>
 </div>
-<form class="join-form">
+<form class="join-form" id="creatorForm">
     <section class="form-section">
         <h3>Account Details</h3>
         <div class="form-group">
-            <label for="fullname">Full Name</label>
-            <input type="text" id="fullname" placeholder="Enter your full name" required>
+            <label for="fullname">Full Name *</label>
+            <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required>
         </div>
         <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="Enter your email" required>
+            <label for="email">Email Address *</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required>
         </div>
         <div class="form-group">
-            <label for="password">Create Password</label>
-            <input type="password" id="password" placeholder="Create a password" required>
+            <label for="password">Create Password *</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+            <small>Use at least 8 characters.</small>
         </div>
     </section>
     <section class="form-section">
         <h3>Your Creator Profile</h3>
         <div class="form-group">
-            <label for="creatorname">Creator / Brand Name</label>
-            <input type="text" id="creatorname" placeholder="What should people call you?" required>
+            <label for="creatorname">Creator / Brand Name *</label>
+            <input
+                type="text"
+                id="creatorname"
+                name="creatorname"
+                placeholder="What should people call you?"
+                required>
         </div>
         <div class="form-group">
-            <label for="category">Creative Category</label>
-            <select id="category" required>
-                <option value="">Select your category</option>
-                <option>Music & Audio</option>
-                <option>Graphic Design</option>
-                <option>Photography</option>
-                <option>3D & Digital Art</option>
-                <option>Video & Animation</option>
-                <option>Digital Resources</option>
-                <option>Writing & Literature</option>
-                <option>Other</option>
-            </select>
+            <label>Creative Categories *</label>
+            <small>Select all the categories that describe your work. You can choose more than one.</small>
+            <div class="category-grid">
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Music & Audio">
+                    Music & Audio
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Graphic Design">
+                    Graphic Design
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Photography">
+                    Photography
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="3D & Digital Art">
+                    3D & Digital Art
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Video & Animation">
+                    Video & Animation
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Digital Resources">
+                    Digital Resources
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Writing & Literature">
+                    Writing & Literature
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Fashion & Design">
+                    Fashion & Design
+                </label>
+                <label class="category-option">
+                    <input type="checkbox" name="categories" value="Other">
+                    Other
+                </label>
+            </div>
         </div>
         <div class="form-group">
             <label for="bio">About You</label>
-            <textarea id="bio" placeholder="Tell the world about your creativity..." required></textarea>
+            <textarea
+                id="bio"
+                name="bio"
+                placeholder="Tell the world about your creativity..."></textarea>
+            <small>Optional. You can add or update your bio later.</small>
         </div>
         <div class="form-group">
             <label for="location">Country / City</label>
-            <input type="text" id="location" placeholder="e.g. Elubo, Ghana">
-            <small>Optional. You decide what location information to share.</small>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="e.g. Accra, Ghana">
+            <small>Optional. Share only what you're comfortable sharing.</small>
         </div>
         <div class="form-group">
             <label for="portfolio">Portfolio or Social Media Link</label>
-            <input type="url" id="portfolio" placeholder="https://...">
-            <small>Optional. Share your existing creative work.</small>
+            <input
+                type="url"
+                id="portfolio"
+                name="portfolio"
+                placeholder="https://...">
+            <small>Optional. You can add this later.</small>
         </div>
     </section>
     <button type="submit" class="btn-primary join-submit">
         Create My Creator Account
     </button>
+    <p class="signin-prompt">
+        Already have an account?
+        <a href="signin.html">Sign In</a>
+    </p>
     <p class="join-note">
         By joining, you agree to follow Creativ Africa's community and content guidelines.
     </p>
+    <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
 </form>
 </main>
 <footer class="site-footer">
     © 2026 Creativ Africa. Africa Creates. The World Discovers.
 </footer>
+<script>
+    const creatorForm = document.getElementById("creatorForm");
+    const formMessage = document.getElementById("formMessage");
+    creatorForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const selectedCategories = document.querySelectorAll(
+            'input[name="categories"]:checked'
+        );
+        if (selectedCategories.length === 0) {
+            formMessage.textContent = "Please select at least one creative category.";
+            formMessage.style.display = "block";
+            return;
+        }
+        formMessage.textContent =
+            "Your form is ready. Account registration will be available once the secure account system is connected.";
+        formMessage.style.display = "block";
+    });
+</script>
 </body>
 </html>
