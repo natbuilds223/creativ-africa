@@ -24,12 +24,13 @@ body {
     z-index: 100;
 }
 
+/* Gold CREATIV AFRICA Logo matching Marketplace */
 .site-header h1 {
     font-family: 'Syne', sans-serif;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 2px;
-    color: #E8B4BE;
+    color: #F5A623;
 }
 
 .site-header nav {
@@ -47,28 +48,29 @@ body {
 
 .site-header nav a:hover,
 .site-header nav a.active {
-    color: #C77C8B;
+    color: #F5A623;
 }
 
-/* Hero with Subtle Dusty Rose Glow (No Gold) */
+/* Hero with Subtle Gold Glow */
 .home-hero {
     text-align: center;
     padding: 120px 20px 105px;
     background-color: #050507;
     background-image:
-        radial-gradient(ellipse 60% 45% at 50% 15%, rgba(199, 124, 139, 0.16), transparent 70%),
-        radial-gradient(circle at 50% 40%, rgba(232, 180, 190, 0.07), transparent 60%);
+        radial-gradient(ellipse 55% 40% at 50% 15%, rgba(245, 166, 35, 0.11), transparent 70%),
+        radial-gradient(circle at 50% 35%, rgba(255, 123, 41, 0.06), transparent 60%);
 }
 
 .eyebrow {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: #C77C8B;
+    color: #F5A623;
     margin-bottom: 16px;
 }
 
-@keyframes subtleRoseWave {
+/* Subtle Gold + Dusty Rose Shimmer Across Both Lines */
+@keyframes goldRoseRelay {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
@@ -78,20 +80,36 @@ body {
     font-family: 'Syne', sans-serif;
     font-size: clamp(36px, 5.5vw, 62px);
     font-weight: 800;
-    line-height: 1.15;
-    max-width: 850px;
+    line-height: 1.18;
+    max-width: 860px;
     margin: 0 auto 22px;
-    color: #FFFFFF;
 }
 
-.rose-shimmer {
-    display: inline-block;
-    background: linear-gradient(90deg, #C77C8B 0%, #E8B4BE 35%, #F5F0F0 50%, #E8B4BE 65%, #C77C8B 100%);
-    background-size: 250% 100%;
+.shimmer-line {
+    display: block;
+    background: linear-gradient(
+        90deg,
+        #F5F0F0 0%,
+        #E8B4BE 22%,
+        #F5A623 45%,
+        #FFE082 55%,
+        #C77C8B 78%,
+        #F5F0F0 100%
+    );
+    background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: subtleRoseWave 8s ease-in-out infinite;
+    animation: goldRoseRelay 9s ease-in-out infinite;
+    will-change: background-position;
+}
+
+.s1 {
+    animation-delay: 0s;
+}
+
+.s2 {
+    animation-delay: -4.5s;
 }
 
 .hero-sub {
@@ -112,18 +130,18 @@ body {
 .btn-primary {
     padding: 15px 30px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #C77C8B, #E8B4BE);
+    background: linear-gradient(135deg, #FF7B29, #F5A623);
     color: #050507;
     text-decoration: none;
     font-weight: 800;
     font-size: 15px;
-    box-shadow: 0 0 22px rgba(199, 124, 139, 0.3);
+    box-shadow: 0 0 22px rgba(245, 166, 35, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(199, 124, 139, 0.5);
+    box-shadow: 0 0 30px rgba(255, 123, 41, 0.5);
 }
 
 .btn-secondary {
@@ -139,7 +157,7 @@ body {
 }
 
 .btn-secondary:hover {
-    border-color: #C77C8B;
+    border-color: #F5A623;
 }
 
 /* Content Sections */
@@ -163,7 +181,7 @@ body {
 }
 
 .view-all {
-    color: #C77C8B;
+    color: #F5A623;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -173,7 +191,7 @@ body {
     text-decoration: underline;
 }
 
-/* Trending Drops Grid */
+/* Featured Drops & Steps Grid */
 .showcase-grid,
 .steps-grid {
     display: grid;
@@ -187,12 +205,13 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
     padding: 28px 24px;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .drop-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(199, 124, 139, 0.5);
+    border-color: rgba(245, 166, 35, 0.45);
+    box-shadow: 0 12px 28px rgba(255, 123, 41, 0.14);
 }
 
 .drop-card .tag,
@@ -201,7 +220,7 @@ body {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #C77C8B;
+    color: #F5A623;
     margin-bottom: 12px;
 }
 
@@ -231,7 +250,7 @@ body {
 }
 
 .drop-footer strong {
-    color: #E8B4BE;
+    color: #F5A623;
     font-size: 16px;
 }
 
