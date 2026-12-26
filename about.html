@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Creativ Africa</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .about-hero {
+        text-align: center;
+        padding: 100px 20px 75px;
+    }
+    .about-hero h2 {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        margin-bottom: 22px;
+    }
+    .about-hero p {
+        max-width: 720px;
+        margin: 0 auto;
+        line-height: 1.9;
+        opacity: 0.8;
+        font-size: 1.05rem;
+    }
+    .about-section {
+        padding: 55px 8%;
+    }
+    .about-section h2 {
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
+        margin-bottom: 20px;
+    }
+    .about-section p {
+        max-width: 850px;
+        line-height: 1.9;
+        opacity: 0.8;
+    }
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    .about-card {
+        padding: 30px;
+        border: 1px solid rgba(212, 175, 55, 0.22);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+        transition: 0.3s ease;
+    }
+    .about-card:hover {
+        transform: translateY(-5px);
+        border-color: #d4af37;
+    }
+    .about-card h3 {
+        margin-bottom: 15px;
+    }
+    .about-card p {
+        line-height: 1.8;
+    }
+    .about-closing {
+        text-align: center;
+        margin: 55px 7%;
+        padding: 60px 25px;
+        border: 1px solid rgba(212, 175, 55, 0.25);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.025);
+    }
+    .about-closing h2 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        margin-bottom: 18px;
+    }
+    .about-closing p {
+        max-width: 650px;
+        margin: 0 auto 25px;
+        line-height: 1.8;
+        opacity: 0.8;
+    }
+    @media (max-width: 600px) {
+        .about-hero {
+            padding: 70px 20px 50px;
+        }
+        .about-section {
+            padding: 40px 6%;
+        }
+        .about-closing {
+            margin: 40px 6%;
+        }
+    }
+</style>
+</head>
+<body>
+<header class="site-header">
+    <h1>CREATIV AFRICA</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="creators.html">Creators</a>
+        <a href="about.html" class="active">About</a>
+    </nav>
+</header>
+<main>
+    <section class="about-hero">
+        <h2>More Than a Marketplace.</h2>
+        <p>
+            Creativ Africa is building a digital space where African
+            creativity meets opportunity. A platform designed to help
+            independent creators showcase their work, reach new audiences,
+            and participate in the global creative economy.
+        </p>
+    </section>
+    <section class="about-section">
+        <h2>Our Story</h2>
+        <p>
+            Africa has never lacked creativity. Across the continent,
+            talented individuals produce original music, digital art,
+            photography, designs, 3D creations, and countless other
+            forms of creative work.
+            Yet discovering, showcasing, and accessing these creations
+            can be difficult.
+            Creativ Africa was conceived to help bridge that gap by
+            creating a digital marketplace that brings African creative
+            talent and global opportunities closer together.
+        </p>
+    </section>
+    <section class="about-section">
+        <h2>What We Stand For</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Creative Freedom</h3>
+                <p>
+                    We believe creators should have the freedom to
+                    express themselves, develop their craft, and
+                    share original work with the world.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>Opportunity</h3>
+                <p>
+                    We want to make it easier for independent
+                    creatives to gain visibility and connect
+                    with potential customers.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>Ownership</h3>
+                <p>
+                    Original creative work deserves recognition.
+                    We aim to support creators in maintaining
+                    ownership of their intellectual property.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>Community</h3>
+                <p>
+                    We believe collaboration and connection
+                    can help build a stronger and more
+                    sustainable creative ecosystem.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="about-section">
+        <h2>Our Vision</h2>
+        <p>
+            We envision a future where African digital creators
+            can showcase their talent, distribute their work,
+            discover opportunities, and connect with audiences
+            across borders.
+            Creativ Africa aims to become part of that future.
+        </p>
+    </section>
+    <section class="about-closing">
+        <h2>Africa Creates. The World Discovers.</h2>
+        <p>
+            We're building a space for creativity without borders.
+            Whether you're an artist, designer, producer, or
+            someone who appreciates original digital work,
+            there's a place for you here.
+        </p>
+        <a href="marketplace.html" class="btn-primary">
+            Explore Marketplace
+        </a>
+    </section>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 Creativ Africa. All rights reserved.</p>
+</footer>
+</body>
+</html>
