@@ -350,15 +350,15 @@ body {
     }
 }
 
-/* Upgrade: Obsidian Studio Dark Background */
+/* Upgrade: Midnight Indigo Dark Background */
 body,
 .market-header,
 .market-categories {
-    background-color: #0E0F13 !important;
+    background-color: #0B0E1A !important;
 }
 
 .market-hero {
-    background-color: #0E0F13 !important;
+    background-color: #0B0E1A !important;
     background-image: 
         radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 110, 64, 0.14), transparent 70%),
         radial-gradient(circle at 85% 40%, rgba(124, 58, 237, 0.10), transparent 50%) !important;
@@ -368,6 +368,6 @@ body,
 .category-card,
 .floating-card,
 .search-box input {
-    background-color: #16181F !important;
+    background-color: #0B0E1A !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
 }
