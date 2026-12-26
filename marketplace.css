@@ -1,517 +1,344 @@
+/* =========================================
+   RESET & BASE
+========================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-    body {
-    font-family: Arial, sans-serif;
-    background: #18191C;
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #050507;
     color: #F5F0F0;
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-
-/* HEADER */
-
+/* =========================================
+   HEADER / NAVIGATION
+========================================= */
 .market-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    background: #18191C   
-    border-bottom: 1px solid #2e3036;
+    padding: 20px 6%;
+    background-color: #050507;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .market-header h1 {
-    color: #C77C8B;
-    font-size: 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
     letter-spacing: 2px;
+    color: #F5A623;
 }
 
 .market-header nav {
     display: flex;
-    gap: 30px;
+    gap: 28px;
 }
 
 .market-header nav a {
-    color: #F5F0F0;
+    color: #E4E4E7;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.25s ease;
 }
 
-/* HERO */
+.market-header nav a:hover,
+.market-header nav a.active {
+    color: #F5A623;
+}
 
+/* =========================================
+   HERO SECTION & SUNRISE SPOTLIGHT
+========================================= */
 .market-hero {
-    padding: 100px 8%;
+    position: relative;
     text-align: center;
-    background: linear-gradient(135deg, #242529, #18191C);
+    padding: 110px 20px 95px;
+    background-color: #050507;
+    background-image:
+        radial-gradient(ellipse 60% 45% at 50% 15%, rgba(255, 140, 50, 0.16), transparent 70%),
+        radial-gradient(circle at 50% 35%, rgba(245, 166, 35, 0.10), transparent 60%);
+    overflow: hidden;
 }
 
 .eyebrow {
-    color: #a65b6a;
-    letter-spacing: 4px;
-    font-size: 12px;
-    margin-bottom: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #F5A623;
+    margin-bottom: 16px;
+}
+
+/* =========================================
+   REAL PASSING-BATON SHIMMER ANIMATION
+========================================= */
+@keyframes colorRelay {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .market-hero h2 {
-    font-size: 52px;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 6vw, 66px);
+    font-weight: 800;
+    line-height: 1.15;
     margin-bottom: 20px;
-    color: #F5F0F0
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
-.market-hero > p:not(.eyebrow) {
-    color: #aaaaaa;
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 650px;
-    margin: 0 auto 35px;
+/* Shared Sunrise Gold + Dusty Rose + Blush Spectrum */
+.market-hero h2 .word {
+    display: inline-block;
+    background: linear-gradient(
+        90deg,
+        #C77C8B 0%,
+        #E8B4BE 22%,
+        #F5F0F0 38%,
+        #FF7B29 55%,
+        #F5A623 72%,
+        #FFE082 86%,
+        #C77C8B 100%
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: colorRelay 4.5s ease-in-out infinite;
+    will-change: background-position;
 }
 
-/* SEARCH */
+/* Staggered timing so Gold & Dusty Rose pass from Discover -> Create -> Own */
+.market-hero h2 .w1 {
+    animation-delay: 0s;
+}
 
+.market-hero h2 .w2 {
+    animation-delay: -1.5s;
+}
+
+.market-hero h2 .w3 {
+    animation-delay: -3s;
+}
+
+.hero-sub {
+    max-width: 620px;
+    margin: 0 auto 36px;
+    color: #D4D4D8;
+    font-size: 16px;
+}
+
+/* =========================================
+   SEARCH BOX
+========================================= */
 .search-box {
     display: flex;
-    max-width: 600px;
-    margin: auto;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
+    max-width: 620px;
+    margin: 0 auto;
 }
 
 .search-box input {
     flex: 1;
-    padding: 17px;
-    border: 1px solid #44454c;
-    border-radius: 6px;
-    background: #242529;
+    padding: 15px 20px;
+    border-radius: 10px;
+    background-color: #111115;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #F5F0F0;
+    font-family: inherit;
     font-size: 15px;
+    outline: none;
+    transition: border-color 0.25s ease;
 }
 
-.search-box input::placeholder {
-    color: #AAA4A7;
+.search-box input:focus {
+    border-color: #F5A623;
 }
 
 .search-box button {
-    padding: 17px 30px;
-    background: #A65B6A;
-    color: #ffffff
+    padding: 15px 30px;
+    border-radius: 10px;
     border: none;
-    border-radius: 6px;
-    font-weight: bold;
+    background: linear-gradient(135deg, #FF7B29, #F5A623);
+    color: #050507;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
-    transition: 0.3s;
+    box-shadow: 0 0 22px rgba(245, 166, 35, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search-box button:hover {
-    background: #C77C8B
-}
-
-/* CATEGORIES */
-
-.market-categories {
-    padding: 80px 8%;
-    background: #202126;
-}
-
-.market-categories h2 {
-    font-size: 30px;
-    margin-bottom: 40px;
-    color: #FFFFFF
-}
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.category-card {
-    background: #242529;
-    border: 1px solid #38393f;
-    border-radius: 10px;
-    padding: 35px 25px;
-    transition: 0.3s;
-}
-
-.category-card:hover {
-    border-color: #C77C8B;
-    transform: translateY(-5px);
-    background: #2B2C32
-}
-
-.category-card h3 {
-    color: #C77C8B;
-    margin-bottom: 15px;
-}
-
-.category-card p {
-    color: #AAA4A7;
-    line-height: 1.7;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 30px;
-    text-align: center;
-    background: #18191C
-    border-top: 1px solid #e8d5d5;
-    color: #806b70;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-    .market-header {
-        flex-direction: column;
-        gap: 20px;
-        background: #18191C;
-    }
-
-    .market-header nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .market-hero h2 {
-        font-size: 36px;
-        color: #F5F0F0
-    }
-
-    .search-box {
-        flex-direction: column;
-    }
-
-    .category-grid {
-        grid-template-columns: 1fr;
-    }
-}
-/* 1. Ambient Hero Glow */
-.market-hero {
-    position: relative;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 30%, rgba(199, 124, 139, 0.18), transparent 60%),
-                linear-gradient(135deg, #242529, #18191C);
-}
-
-/* 2. Gradient Shimmer on Hero Headline */
-.market-hero h2 {
-    background: linear-gradient(90deg, #F5F0F0, #C77C8B, #E6B87D, #F5F0F0);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 6s linear infinite;
-}
-
-@keyframes shine {
-    to {
-        background-position: 200% center;
-    }
-}
-
-/* 3. Bolder Category Card Hover */
-.category-card {
-    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.category-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(199, 124, 139, 0.15);
-    border-color: #C77C8B;
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(255, 123, 41, 0.55);
 }
 
 /* =========================================
-   CREATIV AFRICA - CREATIVE OVERHAUL
+   FLOATING CREATOR CARDS
 ========================================= */
-
-/* 1. Bold Display Fonts */
-body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+@keyframes floatCardLeft {
+    0%, 100% { transform: translateY(0px) rotate(-4deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
 }
 
-.market-header h1,
-.market-hero h2,
-.market-categories h2,
-.category-card h3 {
-    font-family: 'Syne', sans-serif;
+@keyframes floatCardRight {
+    0%, 100% { transform: translateY(0px) rotate(4deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
 }
 
-/* 2. Afro-Geometric Pattern + Warm Glow in Hero */
-.market-hero {
-    position: relative;
-    overflow: hidden;
-    background-color: #18191C;
-    background-image: 
-        radial-gradient(circle at 50% 25%, rgba(199, 124, 139, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(230, 184, 125, 0.12), transparent 50%);
-}
-
-/* 3. Shimmering Gradient Word ("Create.") */
-.market-hero h2 span {
-    background: linear-gradient(90deg, #C77C8B, #E6B87D, #F5F0F0, #C77C8B);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradientFlow 5s linear infinite;
-}
-
-@keyframes gradientFlow {
-    to { background-position: 200% center; }
-}
-
-/* 4. Floating Creator Preview Badges */
 .floating-card {
     position: absolute;
-    background: rgba(36, 37, 41, 0.75);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(199, 124, 139, 0.35);
+    background-color: #111115;
+    border: 1px solid rgba(245, 166, 35, 0.45);
     padding: 14px 18px;
     border-radius: 12px;
     text-align: left;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-    animation: floatUpDown 6s ease-in-out infinite;
+    box-shadow: 0 12px 30px rgba(255, 123, 41, 0.15);
 }
 
 .floating-card .badge {
     display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    color: #E6B87D;
+    font-size: 12px;
+    font-weight: 700;
     margin-bottom: 4px;
-    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #C77C8B, #E8B4BE, #F5F0F0, #E8B4BE, #C77C8B);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorRelay 3.5s ease-in-out infinite;
 }
 
 .floating-card p {
-    font-size: 13px !important;
-    color: #F5F0F0 !important;
-    margin: 0 !important;
+    font-size: 13px;
+    color: #F5F0F0;
+    margin: 0;
 }
 
 .card-left {
     top: 22%;
-    left: 6%;
-    transform: rotate(-4deg);
+    left: 35px;
+    animation: floatCardLeft 5s ease-in-out infinite;
 }
 
 .card-right {
-    bottom: 20%;
-    right: 6%;
-    transform: rotate(4deg);
-    animation-delay: 3s;
+    bottom: 18%;
+    right: 35px;
+    animation: floatCardRight 5s ease-in-out infinite;
+    animation-delay: -2.5s;
 }
 
-@keyframes floatUpDown {
-    0%, 100% { transform: translateY(0px) rotate(-3deg); }
-    50% { transform: translateY(-12px) rotate(-1deg); }
+/* =========================================
+   EXPLORE CATEGORIES SECTION
+========================================= */
+.market-categories {
+    padding: 70px 6% 90px;
+    background-color: #050507;
 }
 
-/* 5. Infinite Scrolling Marquee Ticker */
-.creative-marquee {
-    background: linear-gradient(90deg, #A65B6A, #C77C8B, #E6B87D);
-    color: #18191C;
+.market-categories h2 {
     font-family: 'Syne', sans-serif;
+    font-size: 32px;
     font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 2px;
-    padding: 12px 0;
-    overflow: hidden;
-    white-space: nowrap;
+    text-align: center;
+    margin-bottom: 45px;
+    color: #F5F0F0;
 }
 
-.marquee-track {
-    display: inline-block;
-    animation: marqueeScroll 22s linear infinite;
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
-@keyframes marqueeScroll {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-}
-
-/* 6. Interactive 3D Glow on Category Cards */
 .category-card {
-    position: relative;
-    background: rgba(36, 37, 41, 0.85);
-    border: 1px solid #38393f;
-    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background-color: #111115;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .category-card:hover {
-    transform: translateY(-10px) scale(1.02);
-    border-color: #E6B87D;
-    box-shadow: 0 20px 40px rgba(199, 124, 139, 0.2);
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(245, 166, 35, 0.5);
+    box-shadow: 0 14px 32px rgba(255, 123, 41, 0.18);
 }
 
-/* Hide floating cards on small mobile screens */
-@media (max-width: 900px) {
+/* Dusty Rose -> Blush Rose Shimmer on Category Titles */
+.category-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: inline-block;
+    background: linear-gradient(90deg, #C77C8B 0%, #E8B4BE 35%, #F5F0F0 50%, #E8B4BE 65%, #C77C8B 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorRelay 4s ease-in-out infinite;
+    will-change: background-position;
+}
+
+.category-card p {
+    color: #D4D4D8;
+    font-size: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.market-footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #71717A;
+    font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE ADJUSTMENTS
+========================================= */
+@media (max-width: 1050px) {
     .floating-card {
         display: none;
     }
 }
 
-/* Upgrade: Midnight Indigo Dark Background */
-body,
-.market-header,
-.market-categories {
-    background-color: #0B0E1A !important;
+@media (max-width: 600px) {
+    .market-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
 }
-
-.market-hero {
-    background-color: #0B0E1A !important;
-    background-image: 
-        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 110, 64, 0.14), transparent 70%),
-        radial-gradient(circle at 85% 40%, rgba(124, 58, 237, 0.10), transparent 50%) !important;
-}
-
-/* Slightly elevate cards against the deeper background */
-.category-card,
-.floating-card,
-.search-box input {
-    background-color: #0B0E1A !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* =========================================
-   OLED PITCH-BLACK BACKGROUND UPGRADE
-========================================= */
-body,
-.market-header,
-.market-categories {
-    background-color: #050507 !important;
-}
-
-.market-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.market-hero {
-    background-color: #050507 !important;
-    background-image: 
-        radial-gradient(ellipse 60% 45% at 50% 15%, rgba(255, 255, 255, 0.07), transparent 70%),
-        radial-gradient(circle at 50% 30%, rgba(199, 124, 139, 0.12), transparent 60%) !important;
-}
-
-/* Crisp dark cards & search bar against pure black */
-.category-card,
-.floating-card,
-.search-box input {
-    background-color: #111115 !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-/* Keep floating cards cleanly inside screen edges */
-.card-left {
-    left: 4% !important;
-}
-
-.card-right {
-    right: 4% !important;
-}
-
-/* =========================================
-   CREATIV AFRICA: SUNRISE + DUSTY ROSE SHIMMER
-========================================= */
-
-/* 1. Pitch-Black Background & Subtle Border */
-body,
-.market-header,
-.market-categories {
-    background-color: #050507 !important;
-}
-
-.market-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-/* 2. Warm Sunrise Spotlight Behind Hero */
-.market-hero {
-    background-color: #050507 !important;
-    background-image: 
-        radial-gradient(ellipse 60% 45% at 50% 15%, rgba(255, 140, 50, 0.16), transparent 70%),
-        radial-gradient(circle at 50% 35%, rgba(245, 166, 35, 0.10), transparent 60%) !important;
-}
-
-/* 3. Brand Logo, Eyebrow & Links in Sunrise Gold */
-.market-header h1,
-.eyebrow,
-.market-header nav a:hover,
-.market-header nav a.active {
-    color: #F5A623 !important;
-}
-
-/* 4. Shimmer Animation Keyframes */
-@keyframes dustyRoseShimmer {
-    0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
-}
-
-/* 5. "Discover." & "Own." Shimmering Between Dusty Rose & Light Dusty Rose */
-.market-hero h2 {
-    background: linear-gradient(90deg, #F5F0F0, #C77C8B, #E8B4BE, #F5F0F0) !important;
-    background-size: 200% auto !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    animation: dustyRoseShimmer 6s linear infinite !important;
-}
-
-/* 6. "Create." in Sunrise Orange-Gold Shimmer */
-.market-hero h2 span {
-    background: linear-gradient(90deg, #FF7B29, #F5A623, #FFE082, #FF7B29) !important;
-    background-size: 200% auto !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    animation: dustyRoseShimmer 4.5s linear infinite !important;
-}
-
-/* 7. Category Titles & Floating Badges in the Same Dusty Rose Shimmer */
-.category-card h3,
-.floating-card .badge {
-    background: linear-gradient(90deg, #C77C8B, #E8B4BE, #F5F0F0, #E8B4BE, #C77C8B) !important;
-    background-size: 200% auto !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    animation: dustyRoseShimmer 5s linear infinite !important;
-    display: inline-block;
-}
-
-/* 8. Glowing Sunrise Search Button */
-.search-box button {
-    background: linear-gradient(135deg, #FF7B29, #F5A623) !important;
-    color: #050507 !important;
-    font-weight: 800 !important;
-    border: none !important;
-    box-shadow: 0 0 22px rgba(245, 166, 35, 0.35) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-.search-box button:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 30px rgba(255, 123, 41, 0.55) !important;
-}
-
-/* 9. Crisp Dark Cards & Interactive Hover Glow */
-.category-card,
-.floating-card,
-.search-box input {
-    background-color: #111115 !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-.category-card {
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease !important;
-}
-
-.floating-card,
-.category-card:hover {
-    border-color: rgba(245, 166, 35, 0.45) !important;
-    box-shadow: 0 12px 30px rgba(255, 123, 41, 0.15) !important;
-}
-
-.category-card:hover {
-    transform: translateY(-8px) scale(1.02) !important;
-}
-
-/* 10. Keep Floating Cards Safely Positioned */
-.card-left { left: 30px !important; }
-.card-right { right: 30px !important; }
