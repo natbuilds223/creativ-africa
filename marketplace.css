@@ -342,3 +342,45 @@ body {
         flex-direction: column;
     }
 }
+
+.market-hero h2 .word {
+    /* ...keep everything else the same... */
+    animation: colorRelay 9s ease-in-out infinite;
+}
+
+.market-hero h2 .w1 {
+    animation-delay: 0s;
+}
+
+.market-hero h2 .w2 {
+    animation-delay: -3s;
+}
+
+.market-hero h2 .w3 {
+    animation-delay: -6s;
+}
+
+.card-left {
+    top: 28px;
+    left: 24px;
+    animation: floatCardLeft 8s ease-in-out infinite;
+}
+
+.card-right {
+    bottom: 24px;
+    right: 24px;
+    animation: floatCardRight 8s ease-in-out infinite;
+    animation-delay: -4s;
+}
+
+/* Give the hero slightly more top/bottom room so the cards never touch text */
+.market-hero {
+    padding: 130px 20px 120px;
+}
+
+/* Hide floating cards on narrower laptop/tablet widths before they overlap */
+@media (max-width: 1200px) {
+    .floating-card {
+        display: none;
+    }
+}
