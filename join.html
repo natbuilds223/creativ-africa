@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Creativ Africa</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    .join-container {
+        max-width: 850px;
+        margin: 70px auto;
+        padding: 0 20px;
+    }
+    .join-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .join-heading h2 {
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(32px, 5vw, 46px);
+        color: #F5A623;
+        margin-bottom: 12px;
+    }
+    .join-heading p {
+        color: #A1A1AA;
+        font-size: 15px;
+    }
+    .join-form {
+        background: #111115;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 16px;
+        padding: 35px;
+    }
+    .form-section {
+        margin-bottom: 32px;
+    }
+    .form-section h3 {
+        font-family: 'Syne', sans-serif;
+        color: #F5A623;
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 14px;
+        background: #050507;
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 9px;
+        color: #F5F0F0;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        border-color: #F5A623;
+    }
+    .form-group textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+    .form-group small {
+        display: block;
+        color: #71717A;
+        margin-top: 7px;
+        font-size: 12px;
+    }
+    .join-submit {
+        width: 100%;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
+    .join-note {
+        text-align: center;
+        color: #71717A;
+        font-size: 12px;
+        margin-top: 18px;
+    }
+    @media(max-width: 600px) {
+        .join-form {
+            padding: 22px;
+        }
+        .site-header {
+            flex-direction: column;
+            gap: 15px;
+        }
+        .site-header nav {
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+<header class="site-header">
+    <h1>CREATIV AFRICA</h1>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="creators.html">Creators</a>
+    <a href="about.html">About</a>
+</nav>
+</header>
+<main class="join-container">
+<div class="join-heading">
+    <h2>Join the Creative Movement.</h2>
+    <p>Create your space. Showcase your talent. Let the world discover your work.</p>
+</div>
+<form class="join-form">
+    <section class="form-section">
+        <h3>Account Details</h3>
+        <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Create Password</label>
+            <input type="password" id="password" placeholder="Create a password" required>
+        </div>
+    </section>
+    <section class="form-section">
+        <h3>Your Creator Profile</h3>
+        <div class="form-group">
+            <label for="creatorname">Creator / Brand Name</label>
+            <input type="text" id="creatorname" placeholder="What should people call you?" required>
+        </div>
+        <div class="form-group">
+            <label for="category">Creative Category</label>
+            <select id="category" required>
+                <option value="">Select your category</option>
+                <option>Music & Audio</option>
+                <option>Graphic Design</option>
+                <option>Photography</option>
+                <option>3D & Digital Art</option>
+                <option>Video & Animation</option>
+                <option>Digital Resources</option>
+                <option>Writing & Literature</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="bio">About You</label>
+            <textarea id="bio" placeholder="Tell the world about your creativity..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="location">Country / City</label>
+            <input type="text" id="location" placeholder="e.g. Elubo, Ghana">
+            <small>Optional. You decide what location information to share.</small>
+        </div>
+        <div class="form-group">
+            <label for="portfolio">Portfolio or Social Media Link</label>
+            <input type="url" id="portfolio" placeholder="https://...">
+            <small>Optional. Share your existing creative work.</small>
+        </div>
+    </section>
+    <button type="submit" class="btn-primary join-submit">
+        Create My Creator Account
+    </button>
+    <p class="join-note">
+        By joining, you agree to follow Creativ Africa's community and content guidelines.
+    </p>
+</form>
+</main>
+<footer class="site-footer">
+    © 2026 Creativ Africa. Africa Creates. The World Discovers.
+</footer>
+</body>
+</html>
