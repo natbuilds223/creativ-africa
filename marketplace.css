@@ -244,9 +244,7 @@ body {
     background-color: #18191C;
     background-image: 
         radial-gradient(circle at 50% 25%, rgba(199, 124, 139, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(230, 184, 125, 0.12), transparent 50%),
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 14px),
-        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 14px);
+        radial-gradient(circle at 80% 80%, rgba(230, 184, 125, 0.12), transparent 50%);
 }
 
 /* 3. Shimmering Gradient Word ("Create.") */
